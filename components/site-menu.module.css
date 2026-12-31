@@ -1,0 +1,170 @@
+/* Pinned to the top. The negative margin keeps it from pushing the page down. */
+.bar {
+  --bar: calc(54 * var(--u));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  margin-bottom: calc(-1 * var(--bar));
+}
+
+/* Frosted glass. The tint stays strong enough to read the links over dark cards. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100cqw;
+  z-index: -1;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 60%, transparent);
+  background: color-mix(in srgb, var(--color-page) 68%, transparent);
+  backdrop-filter: blur(16px) saturate(1.8);
+}
+
+.dialog .bar::before {
+  display: none;
+}
+
+/* Clear at the top of the page, as designed, then solid once scrolling starts. */
+@supports (animation-timeline: scroll()) {
+  .bar::before {
+    animation: show linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 40px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bar::before {
+    background: var(--color-page);
+    backdrop-filter: none;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+.brand {
+  color: var(--color-red);
+  font-size: calc(30 * var(--u));
+  line-height: 1.25;
+}
+
+.links {
+  display: none;
+}
+
+.links a:hover,
+.list > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Padding gives a comfortable tap target without moving the text. */
+.toggle {
+  margin-right: calc(-12 * var(--u));
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+  cursor: pointer;
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--color-page);
+  color: inherit;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(22 * var(--u));
+  padding: calc(150 * var(--u)) calc(24 * var(--u)) calc(40 * var(--u));
+  font-size: calc(46 * var(--u));
+  line-height: calc(56 * var(--u));
+}
+
+.github {
+  margin-top: calc(31 * var(--u));
+  font-size: calc(20.5 * var(--u));
+  line-height: 1.22;
+}
+
+@media (min-width: 640px) {
+  .bar {
+    --bar: calc(58 * var(--u));
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    gap: calc(36 * var(--u));
+    font-size: calc(20.5 * var(--u));
+    line-height: 1.22;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bar {
+    --u: min(100cqw / 1440, 1px);
+    --bar: calc(60 * var(--u));
+    width: calc(1440 * var(--u));
+    margin-left: calc(50% - 720 * var(--u));
+  }
+}
+
+/* The phone menu fades and settles in. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity 220ms ease-out,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+}
+
+/* Menu links lift and tilt a little under the mouse. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand,
+  .links a,
+  .toggle {
+    transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .toggle:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (hover: hover) {
+  .brand:hover,
+  .links a:hover {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}

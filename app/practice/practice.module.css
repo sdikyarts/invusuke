@@ -1,0 +1,59 @@
+/* Sits under its picture and shares the picture's left edge. */
+.caption {
+  position: absolute;
+  left: calc(var(--x-p) * var(--u));
+  top: calc((var(--y-p) - var(--oy)) * var(--u));
+  width: calc(var(--w-p) * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: 1.22;
+}
+
+.caption h3 {
+  margin-bottom: calc(4 * var(--u));
+  font-size: calc(23 * var(--u));
+  font-weight: 700;
+}
+
+.date {
+  margin-top: calc(3 * var(--u));
+  color: var(--color-red);
+  font-size: calc(18 * var(--u));
+}
+
+@media (min-width: 640px) {
+  .caption {
+    left: calc(var(--x-t) * var(--u));
+    top: calc((var(--y-t) - var(--oy)) * var(--u));
+    width: calc(var(--w-t) * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+
+  .caption h3 {
+    font-size: calc(25 * var(--u));
+  }
+
+  .date {
+    font-size: calc(21 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .caption {
+    left: calc(
+      (80 * (1 - var(--mx)) + var(--x-d) * var(--mx)) * var(--u)
+    );
+    top: calc(
+      (75 * (1 - var(--m)) + (var(--y-d) - var(--oy)) * var(--m)) * var(--u)
+    );
+    width: max-content;
+    font-size: calc(25 * var(--u));
+  }
+
+  .caption h3 {
+    font-size: calc(27.5 * var(--u));
+  }
+
+  .date {
+    font-size: calc(22 * var(--u));
+  }
+}

@@ -1,0 +1,82 @@
+.rules {
+  margin: calc(20 * var(--u)) calc(20 * var(--u)) 0;
+  padding: calc(20 * var(--u));
+  background: #111b12;
+  color: var(--color-paper);
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.rules h3 {
+  color: #b5e86b;
+  font-size: calc(28 * var(--u));
+}
+
+.rules li {
+  margin-top: calc(14 * var(--u));
+}
+
+/* A cropped part of a screen. */
+.crop {
+  overflow: hidden;
+  border: 1px solid #cfc9bf;
+  border-radius: calc(6 * var(--k));
+  background: #fff;
+  box-shadow: 0 calc(2.55 * var(--k)) calc(5.1 * var(--k)) #1a120838;
+}
+
+.left {
+  width: calc(350 * var(--u));
+  padding: calc(22 * var(--u));
+  background: var(--color-paper);
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.left h2 {
+  color: var(--color-red);
+  font-size: calc(28 * var(--u));
+}
+
+.left li {
+  padding-block: calc(12 * var(--u));
+  border-top: 1px solid #a9c6de;
+}
+
+@media (min-width: 640px) {
+  .rules {
+    margin: calc(26 * var(--u)) calc(40 * var(--u)) 0;
+    padding: calc(28 * var(--u));
+    font-size: calc(21.5 * var(--u));
+  }
+
+  .rules h3,
+  .left h2 {
+    font-size: calc(32 * var(--u));
+  }
+
+  .left {
+    width: calc(688 * var(--u));
+    padding: calc(28 * var(--u));
+    font-size: calc(21.5 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .rules {
+    width: calc(760 * var(--u));
+    margin: calc(30 * var(--u)) 0 0 calc(80 * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+
+  .rules h3,
+  .left h2 {
+    font-size: calc(30 * var(--u));
+  }
+
+  .left {
+    width: calc(760 * var(--u));
+    padding: calc(32 * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+}

@@ -1,0 +1,44 @@
+.mistakes {
+  display: grid;
+  gap: calc(12 * var(--u));
+  width: calc(350 * var(--u));
+  padding: calc(20 * var(--u));
+  border: calc(2 * var(--u)) dashed #f9541f;
+  border-radius: calc(4 * var(--u));
+  background: #ffe8dd;
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.mistakes ul {
+  display: grid;
+  gap: inherit;
+}
+
+.mistakes h2 {
+  color: #b5360b;
+  font-size: calc(28 * var(--u));
+}
+
+@media (min-width: 640px) {
+  .mistakes {
+    width: calc(688 * var(--u));
+    padding: calc(28 * var(--u));
+    font-size: calc(21.5 * var(--u));
+  }
+
+  .mistakes h2 {
+    font-size: calc(32 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .mistakes {
+    width: calc(700 * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+
+  .mistakes h2 {
+    font-size: calc(30 * var(--u));
+  }
+}

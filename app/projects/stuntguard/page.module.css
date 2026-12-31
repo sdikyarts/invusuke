@@ -1,0 +1,42 @@
+.fixes {
+  width: calc(350 * var(--u));
+  padding: calc(22 * var(--u));
+  background: var(--color-paper);
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.fixes h2 {
+  color: var(--color-red);
+  font-size: calc(28 * var(--u));
+}
+
+.fixes li {
+  padding-block: calc(12 * var(--u));
+  border-top: 1px solid #a9c6de;
+}
+
+@media (min-width: 640px) {
+  .fixes {
+    width: calc(688 * var(--u));
+    padding: calc(28 * var(--u));
+    font-size: calc(21.5 * var(--u));
+  }
+
+  .fixes h2 {
+    font-size: calc(32 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .fixes {
+    width: calc(760 * var(--u));
+    padding: calc(32 * var(--u));
+    font-size: calc(23 * var(--u));
+  }
+
+  .fixes h2 {
+    margin-bottom: calc(4 * var(--u));
+    font-size: calc(30 * var(--u));
+  }
+}

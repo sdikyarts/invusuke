@@ -1,0 +1,120 @@
+.main {
+  height: calc(885 * var(--u));
+}
+
+.main > :is(p, h1, a) {
+  position: absolute;
+  left: calc(20 * var(--u));
+  line-height: 1.22;
+}
+
+.main > .code {
+  top: calc(110 * var(--u));
+  color: var(--color-red);
+  font-size: calc(104 * var(--u));
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.title {
+  top: calc(236 * var(--u));
+  font-size: calc(38 * var(--u));
+  white-space: nowrap;
+}
+
+.main > .note {
+  top: calc(364 * var(--u));
+  left: calc(22 * var(--u));
+  width: calc(350 * var(--u));
+  color: var(--color-muted);
+  font-size: calc(23 * var(--u));
+}
+
+.home,
+.projects {
+  font-size: calc(20.5 * var(--u));
+}
+
+.home {
+  top: calc(577 * var(--u));
+}
+
+.projects {
+  top: calc(620 * var(--u));
+}
+
+@media (min-width: 640px) {
+  .main {
+    height: calc(817 * var(--u));
+  }
+
+  .main > :is(p, h1, a) {
+    left: calc(40 * var(--u));
+  }
+
+  .main > .code {
+    top: calc(130 * var(--u));
+    font-size: calc(112 * var(--u));
+  }
+
+  .title {
+    top: calc(292 * var(--u));
+    font-size: calc(42 * var(--u));
+  }
+
+  .main > .note {
+    top: calc(361 * var(--u));
+    left: calc(42 * var(--u));
+    width: calc(688 * var(--u));
+    font-size: calc(27 * var(--u));
+  }
+
+  .home {
+    top: calc(683.8 * var(--u));
+  }
+
+  .projects {
+    top: calc(726.8 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .main {
+    height: calc(917 * var(--u));
+  }
+
+  .main > :is(p, h1, a) {
+    left: calc(80 * var(--u));
+  }
+
+  .main > .code {
+    top: calc(150 * var(--u));
+    font-size: calc(150 * var(--u));
+  }
+
+  .title {
+    top: calc(335 * var(--u));
+    font-size: calc(60 * var(--u));
+  }
+
+  .main > .note {
+    top: calc(421 * var(--u));
+    left: calc(84 * var(--u));
+    font-size: calc(30 * var(--u));
+  }
+
+  .home,
+  .projects {
+    font-size: calc(23 * var(--u));
+  }
+
+  .main > .home {
+    top: calc(651 * var(--u));
+    left: calc(1086 * var(--u));
+  }
+
+  .main > .projects {
+    top: calc(707 * var(--u));
+    left: calc(1082 * var(--u));
+  }
+}

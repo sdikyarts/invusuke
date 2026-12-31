@@ -1,0 +1,53 @@
+.sheet {
+  width: calc(var(--w-phone) * var(--k));
+  padding: calc(22 * var(--k));
+  background: var(--color-paper);
+  box-shadow: 0 calc(2.64 * var(--k)) calc(5.28 * var(--k)) #1a120838;
+}
+
+.sheet h2 {
+  margin-bottom: calc(12.3 * var(--k));
+  font-size: calc(27 * var(--k));
+  line-height: 1.26;
+}
+
+.row {
+  display: grid;
+  gap: calc(3 * var(--k));
+  padding-block: calc(9 * var(--k));
+  border-top: calc(0.88 * var(--k)) solid var(--line);
+}
+
+.row dt {
+  color: #4a4541;
+  font-family: var(--font-courier), monospace;
+  font-size: calc(15 * var(--k));
+  font-weight: 400;
+  line-height: calc(17 * var(--k));
+}
+
+.row dd {
+  font-size: calc(19.5 * var(--k));
+  line-height: calc(24 * var(--k));
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    width: calc(var(--w-wide) * var(--k));
+    padding: calc(31.68 * var(--k));
+  }
+
+  .sheet h2 {
+    font-size: calc(31.68 * var(--k));
+  }
+
+  .row {
+    grid-template-columns: calc(var(--label) * var(--k)) 1fr;
+    gap: calc(17.6 * var(--k));
+    padding-block: calc(10.56 * var(--k));
+  }
+
+  .row dd {
+    font-size: calc(20 * var(--k));
+  }
+}
