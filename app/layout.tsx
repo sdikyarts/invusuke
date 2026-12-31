@@ -8,23 +8,31 @@ import {
 } from "next/font/google";
 import "./globals.css";
 
-const edu = Edu_SA_Beginner({ variable: "--font-edu", subsets: ["latin"] });
+// "block" hides text until its font is ready, so a fallback font never flashes first.
+const edu = Edu_SA_Beginner({
+  variable: "--font-edu",
+  subsets: ["latin"],
+  display: "block",
+});
 // Only the handwriting is on every page. The other fonts load when something uses them.
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   axes: ["opsz"],
+  display: "block",
   preload: false,
 });
 const courier = Courier_Prime({
   variable: "--font-courier",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "block",
   preload: false,
 });
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "block",
   preload: false,
 });
 const archivo = Archivo({
@@ -32,6 +40,7 @@ const archivo = Archivo({
   subsets: ["latin"],
   weight: "800",
   style: "italic",
+  display: "block",
   preload: false,
 });
 

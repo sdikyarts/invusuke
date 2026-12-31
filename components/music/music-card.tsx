@@ -8,7 +8,12 @@ import type { Song, TopArtist } from "./music";
 import styles from "./music-card.module.css";
 
 // Yusei Magic cut down to the characters in our Japanese titles. The full font adds 130 KB of CSS.
-const yusei = localFont({ src: "./yusei-title.woff2", preload: false, adjustFontFallback: false });
+const yusei = localFont({
+  src: "./yusei-title.woff2",
+  display: "block",
+  preload: false,
+  adjustFontFallback: false,
+});
 
 const external = { target: "_blank", rel: "noopener" } as const;
 
