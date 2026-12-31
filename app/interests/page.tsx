@@ -160,7 +160,7 @@ export default function Interests() {
             className={cx(css.shadow, "bg-paper")}
           >
             <a href={wiki("Max_Verstappen")} {...external}>
-              <Pic src="/home/photo-max-verstappen.png" alt="Max Verstappen holding up a trophy" x={8.64} y={8.64} w={247.68} h={198} />
+              <Pic src="/home/photo-max-verstappen.png" alt="Max Verstappen holding up a trophy" x={8.64} y={8.64} w={247.68} h={198} priority />
             </a>
             <Scrap
               href={wiki("Formula_One")}
@@ -205,7 +205,7 @@ export default function Interests() {
             className={cx(css.shadow, "bg-paper")}
           >
             <a href={wiki("Marc_M%C3%A1rquez")} {...external}>
-              <Pic src="/interests/photo-marc-marquez.png" alt="Marc Marquez celebrating beside a trophy" x={7.92} y={7.92} w={227.04} h={181.5} />
+              <Pic src="/interests/photo-marc-marquez.png" alt="Marc Marquez celebrating beside a trophy" x={7.92} y={7.92} w={227.04} h={181.5} priority />
             </a>
             <Scrap
               href={wiki("Grand_Prix_motorcycle_racing")}
