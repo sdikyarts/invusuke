@@ -57,7 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${edu.variable} ${bricolage.variable} ${courier.variable} ${inter.variable} ${archivo.variable} antialiased`}
     >
-      <body>{children}</body>
+      {/* Browser extensions such as ColorZilla add attributes to body before React starts. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
