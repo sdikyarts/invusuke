@@ -1,0 +1,488 @@
+/*
+  Units
+  --u  one design pixel of the current frame (390, 768 or 1440 wide)
+  --k  one design pixel of a piece, which is --u times that piece's scale
+  --m  how much a section shrinks its pictures on desktop. Text keeps its size and
+       moves closer. --mx does the same for positions across the page.
+*/
+
+.board {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+
+.canvas {
+  --u: min(100cqw / 390, 1.3px);
+  --m: 1;
+  --mx: 1;
+  --sx: 1;
+  position: relative;
+  isolation: isolate;
+  width: calc(390 * var(--u));
+  min-height: 100dvh;
+  margin-inline: auto;
+}
+
+/* Dotted paper. Runs past the canvas so wide screens are covered too. */
+.canvas::before {
+  --tile: calc(41.38 * var(--u));
+  content: "";
+  position: absolute;
+  inset: 0 -100cqw;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle at center,
+    #e0d9cb calc(3 * var(--u)),
+    transparent calc(3.5 * var(--u))
+  );
+  background-size: var(--tile) var(--tile);
+  background-position: calc(100cqw + (var(--dots) - 20.69) * var(--u))
+    calc(15.5 * var(--u));
+  --dots: 17.19;
+}
+
+.section {
+  --oy: var(--oy-p);
+  position: relative;
+  height: calc(var(--h-p) * var(--u));
+  scroll-margin-top: calc(68 * var(--u));
+}
+
+.gutter {
+  padding-inline: calc(20 * var(--u));
+}
+
+/* A box from Figma: centre point, scale and rotation. */
+.piece {
+  --x: var(--x-p);
+  --y: var(--y-p);
+  --s: var(--s-p);
+  --r: var(--r-p);
+  --k: calc(var(--s) * var(--u));
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc((var(--y) - var(--oy, 0)) * var(--u));
+  translate: -50% -50%;
+  rotate: var(--r);
+}
+
+/* Text size in frame pixels, set separately because small text stops shrinking. */
+.fs {
+  --fs: var(--fs-p);
+  font-size: calc(var(--fs) * var(--u));
+}
+
+.notOnPhone {
+  display: none;
+}
+
+.heading {
+  font-size: calc(30 * var(--u));
+  line-height: 1.25;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+}
+
+.sectionLink {
+  margin-left: calc(2 * var(--u));
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.link {
+  color: var(--color-green);
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  text-underline-offset: 0;
+  transition: text-underline-offset 200ms ease-out;
+}
+
+.link:hover {
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
+}
+
+.layer {
+  position: absolute;
+}
+
+.tape {
+  background: #e4d3a2d1;
+  pointer-events: none;
+}
+
+.stamp {
+  width: max-content;
+  padding: 0.31em 0.62em 0.35em;
+  background: var(--color-paper);
+  color: var(--color-red);
+  line-height: 1.25;
+  box-shadow: 0 calc(2 * var(--u)) calc(4 * var(--u)) #1a120838;
+}
+
+/* Rectangles use a box shadow. A filter would flatten the whole paper before tilting it, which
+   blurs its logos and text, so on torn papers it only touches the paper itself. */
+.shadow {
+  box-shadow: 0 calc(3 * var(--k)) calc(6 * var(--k)) #1a12083d;
+}
+
+.shadow:has(> .torn) {
+  box-shadow: none;
+}
+
+.shadow > .torn:first-child {
+  filter: drop-shadow(0 calc(3 * var(--k)) calc(3 * var(--k)) #1a12083d);
+}
+
+/* Case study labels: paper tags on larger screens, plain captions on phones. */
+.label {
+  --k: var(--u);
+  position: absolute;
+  left: calc(var(--x-p) * var(--u));
+  top: calc((var(--y-p) - var(--oy)) * var(--u));
+  width: calc(162 * var(--u));
+  line-height: 1.22;
+}
+
+.labelName {
+  display: block;
+  font-size: calc(20 * var(--u));
+}
+
+.labelMeta {
+  color: var(--color-red);
+  font-size: calc(16.5 * var(--u));
+}
+
+.labelBody,
+.peek {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .canvas {
+    --u: min(100cqw / 768, 1.1px);
+    width: calc(768 * var(--u));
+  }
+
+  .canvas::before {
+    --dots: 37.19;
+  }
+
+  .section {
+    --oy: var(--oy-t);
+    height: calc(var(--h-t) * var(--u));
+  }
+
+  .gutter {
+    padding-inline: calc(40 * var(--u));
+  }
+
+  .piece {
+    --x: var(--x-t);
+    --y: var(--y-t);
+    --s: var(--s-t);
+    --r: var(--r-d);
+  }
+
+  .fs {
+    --fs: var(--fs-t);
+  }
+
+  .notOnPhone {
+    display: block;
+  }
+
+  .onlyPhone {
+    display: none;
+  }
+
+  .heading {
+    font-size: calc(34 * var(--u));
+  }
+
+  /* The padding keeps smaller titles close to the content below them. */
+  .sectionHead {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: calc(12 * var(--u));
+    gap: 0;
+  }
+
+  .sectionLink {
+    margin: calc(13 * var(--u)) 0 0;
+    font-size: calc(21.5 * var(--u));
+  }
+
+  .label {
+    --k: calc(var(--s-t) * var(--u));
+    left: calc(var(--x-t) * var(--u));
+    top: calc((var(--y-t) - var(--oy)) * var(--u));
+    width: max-content;
+    padding: calc(6.3 * var(--k)) calc(12.6 * var(--k)) calc(7.2 * var(--k));
+    background: var(--color-paper);
+    line-height: 1.25;
+    translate: -50% -50%;
+    rotate: var(--r-d);
+    box-shadow: 0 calc(1.8 * var(--k)) calc(3.6 * var(--k)) #1a120838;
+  }
+
+  .labelSticky {
+    width: calc(258.8 * var(--k));
+    padding: calc(18.72 * var(--k));
+    background: var(--color-sticky);
+  }
+
+  .labelName {
+    font-size: calc(var(--name-t) * var(--u));
+  }
+
+  .labelBody {
+    display: block;
+    width: calc(var(--body-w) * var(--k));
+    font-size: calc(var(--body-t) * var(--u));
+  }
+
+  .labelSticky .labelBody {
+    margin-top: calc(5.76 * var(--k));
+    line-height: 1.2;
+  }
+
+  .labelMeta {
+    font-size: calc(var(--body-t) * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .canvas {
+    /* Zoom of the whole desktop layout: 80% of Figma on a laptop, a little more on large monitors. */
+    --u: clamp(0.8px, 100cqw / 1800, 0.95px);
+    width: calc(1440 * var(--u));
+  }
+
+  .section {
+    --oy: var(--oy-d);
+    --m: var(--media, 1);
+    --mx: var(--media-x, 1);
+    height: calc((75 * (1 - var(--m)) + var(--h-d) * var(--m)) * var(--u));
+  }
+
+  /* Sections sit closer together than in Figma. */
+  .dense > .section:not(:first-child) {
+    margin-top: calc(-30 * var(--u));
+  }
+
+  .section:has(> .sectionHead) {
+    margin-top: calc(-50 * var(--u));
+  }
+
+  .dense > .section:has(> .sectionHead) {
+    margin-top: calc((var(--loosen, 0) - 65) * var(--u));
+  }
+
+  .tight,
+  .dense > .tight:not(:has(> .sectionHead)) {
+    margin-top: calc((var(--loosen, 0) - 60) * var(--u));
+  }
+
+  .gutter {
+    padding-inline: calc((720 - 640 * var(--sx)) * var(--u));
+  }
+
+  /* Brings the columns closer together, around the middle of the page. */
+  .snug {
+    --sx: 0.92;
+  }
+
+  .piece {
+    --x: var(--x-d);
+    --y: var(--y-d);
+    --s: var(--s-d);
+    left: calc(
+      (720 * (1 - var(--sx)) + (80 * (1 - var(--mx)) + var(--x) * var(--mx)) * var(--sx)) *
+        var(--u)
+    );
+    top: calc(
+      (75 * (1 - var(--m)) + (var(--y) - var(--oy, 0)) * var(--m)) * var(--u)
+    );
+  }
+
+  .media {
+    --s: calc(var(--s-d) * var(--m));
+  }
+
+  .fs {
+    --fs: var(--fs-d);
+    font-size: max(calc(var(--fs) * var(--u)), 13px);
+  }
+
+  .heading {
+    font-size: calc(36 * var(--u));
+  }
+
+  .sectionHead {
+    padding-top: calc(24 * var(--u));
+  }
+
+  .sectionLink {
+    margin-top: calc(16 * var(--u));
+  }
+
+  .label {
+    --k: var(--u);
+    left: calc(
+      (720 * (1 - var(--sx)) + (80 * (1 - var(--mx)) + var(--x-d) * var(--mx)) * var(--sx)) *
+        var(--u)
+    );
+    top: calc(
+      (75 * (1 - var(--m)) + (var(--y-d) - var(--oy, 0)) * var(--m)) * var(--u)
+    );
+  }
+
+  .labelName {
+    font-size: calc(var(--name-d) * var(--u));
+  }
+
+  .labelBody {
+    width: max(calc(var(--body-w) * var(--u)), 160px);
+    font-size: max(calc(var(--body-d) * var(--u)), 13px);
+  }
+
+  .labelMeta {
+    font-size: max(calc(18 * var(--u)), 13px);
+  }
+}
+
+/*
+  Hover and keyboard focus: the paper straightens and lifts.
+  Only rotate, transform and opacity change, so the browser never has to repaint or
+  lay out the page while it moves.
+*/
+.lift::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 calc(10 * var(--u)) calc(24 * var(--u)) #1a120859;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  /* Slides out from under the label, on its own strip of paper. */
+  .peek {
+    position: absolute;
+    inset: calc(100% - 2px) 0 auto;
+    z-index: -1;
+    display: block;
+    padding: 0 calc(12.6 * var(--k)) calc(8 * var(--k));
+    background: inherit;
+    opacity: 0;
+    transform: translateY(-40%);
+    pointer-events: none;
+  }
+
+  .labelSticky .peek {
+    padding-inline: calc(18.72 * var(--k));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece,
+  .label,
+  .peek,
+  .lift::before {
+    transition-duration: 380ms;
+    transition-property: rotate, transform, opacity;
+    transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+}
+
+.group:has(:focus-visible) :is(.lift, .label) {
+  rotate: 0deg;
+}
+
+.group:has(:focus-visible) .lift {
+  transform: translateY(calc(-16 * var(--u))) scale(1.04);
+}
+
+.group:has(:focus-visible) .lift::before {
+  opacity: 1;
+}
+
+.group:has(:focus-visible) .peek {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .group:hover :is(.lift, .label) {
+    rotate: 0deg;
+  }
+
+  /* Notes and screens that are not links react too, just less. */
+  .piece:not(.tape, .stamp):hover {
+    transform: translateY(calc(-6 * var(--u))) scale(1.02);
+  }
+
+  .group:hover .lift {
+    transform: translateY(calc(-16 * var(--u))) scale(1.04);
+  }
+
+  .group:hover .lift::before {
+    opacity: 1;
+  }
+
+  .group:hover .peek {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+  Notes, labels and tags keep swaying while they are on screen, and hold still under the mouse
+  or focus. Papers with logos and pictures stay still, because a moving layer looks blurry.
+*/
+@keyframes sway {
+  25% {
+    rotate: calc(var(--tilt) + 1.1deg);
+  }
+  75% {
+    rotate: calc(var(--tilt) - 1.1deg);
+  }
+}
+
+.canvas [data-reveal] {
+  --tilt: 0deg;
+}
+
+.canvas .piece[data-reveal] {
+  --tilt: var(--r);
+}
+
+.canvas .label[data-reveal] {
+  --tilt: var(--r-d);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .canvas [data-sway]:not(.tape):not(:has(img)) {
+    animation: sway 5s ease-in-out infinite;
+  }
+
+  .canvas .group > :nth-child(even)[data-sway]:not(.tape) {
+    animation-duration: 6.2s;
+    animation-direction: reverse;
+  }
+
+  .canvas .group:has(:focus-visible) [data-sway]:not(.tape):not(:has(img)),
+  .canvas .group:hover [data-sway]:not(.tape):not(:has(img)),
+  .canvas [data-sway]:not(.tape):not(:has(img)):hover {
+    animation: none;
+  }
+}

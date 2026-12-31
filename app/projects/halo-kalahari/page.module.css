@@ -1,0 +1,46 @@
+.messages {
+  display: grid;
+  justify-items: start;
+  gap: calc(14 * var(--u));
+  width: calc(350 * var(--u));
+  margin: calc(13 * var(--u)) 0 0 calc(20 * var(--u));
+}
+
+.messages li {
+  max-width: calc(305 * var(--u));
+  padding: calc(11 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: #dde5ea;
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.messages li:nth-child(even) {
+  justify-self: end;
+  background: #2b7397;
+  color: var(--color-paper);
+}
+
+@media (min-width: 640px) {
+  .messages {
+    width: calc(688 * var(--u));
+    margin: calc(20 * var(--u)) 0 0 calc(40 * var(--u));
+  }
+
+  .messages li {
+    max-width: none;
+    padding: calc(14 * var(--u)) calc(22 * var(--u));
+    font-size: calc(21.5 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .messages {
+    width: calc(760 * var(--u));
+    margin-left: calc(80 * var(--u));
+  }
+
+  .messages li {
+    font-size: calc(23 * var(--u));
+  }
+}

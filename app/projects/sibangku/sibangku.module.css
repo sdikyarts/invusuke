@@ -1,0 +1,109 @@
+.table {
+  width: calc(350 * var(--u));
+  margin: calc(21 * var(--u)) calc(20 * var(--u)) 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--color-paper);
+  text-align: left;
+  box-shadow: 0 calc(2.5 * var(--u)) calc(5 * var(--u)) #1a120838;
+  --edge: calc(18 * var(--u));
+  --gap: calc(12 * var(--u));
+  --row: calc(12 * var(--u));
+  --first: calc(126 * var(--u));
+}
+
+.table thead {
+  background: #28304a;
+  color: var(--color-paper);
+  font-family: var(--font-courier), monospace;
+  font-weight: 400;
+  font-size: calc(15 * var(--u));
+  line-height: calc(17 * var(--u));
+}
+
+.table :is(th, td) {
+  padding: var(--row) var(--edge) var(--row) 0;
+  font-weight: inherit;
+  vertical-align: top;
+}
+
+.table :is(th, td):first-child {
+  width: var(--first);
+  padding-inline: var(--edge) var(--gap);
+}
+
+.table tbody {
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.22;
+}
+
+.table tbody tr {
+  border-top: 1px solid #d9dce5;
+}
+
+.table tbody th {
+  color: #8a5a00;
+}
+
+.missing {
+  width: calc(350 * var(--u));
+  padding: calc(22 * var(--u));
+  background: var(--color-paper);
+  line-height: 1.22;
+}
+
+.missing h2 {
+  color: var(--color-red);
+  font-size: calc(28 * var(--u));
+}
+
+.missing li {
+  padding-block: calc(12 * var(--u));
+  border-top: 1px solid #a9c6de;
+  font-size: calc(19.5 * var(--u));
+}
+
+@media (min-width: 640px) {
+  .table {
+    width: calc(688 * var(--u));
+    margin: calc(36 * var(--u)) calc(40 * var(--u)) 0;
+    --edge: calc(28 * var(--u));
+    --gap: calc(24 * var(--u));
+    --row: calc(16 * var(--u));
+    --first: calc(252 * var(--u));
+  }
+
+  .table tbody {
+    font-size: calc(21.5 * var(--u));
+  }
+
+  .missing {
+    width: calc(688 * var(--u));
+    padding: calc(28 * var(--u));
+  }
+
+  .missing h2 {
+    font-size: calc(32 * var(--u));
+  }
+
+  .missing li {
+    font-size: calc(21.5 * var(--u));
+  }
+}
+
+@media (min-width: 1200px) {
+  .table {
+    width: calc(900 * var(--u));
+    margin: calc(45.5 * var(--u)) calc(80 * var(--u)) 0;
+  }
+
+  .table tbody,
+  .missing li {
+    font-size: calc(23 * var(--u));
+  }
+
+  .missing {
+    width: calc(760 * var(--u));
+    padding: calc(32 * var(--u));
+  }
+}

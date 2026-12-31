@@ -1,0 +1,120 @@
+.card {
+  width: calc(346 * var(--k));
+  height: calc(402 * var(--k));
+  overflow: hidden;
+  border-radius: 0 0 calc(11.2 * var(--k)) calc(11.2 * var(--k));
+  background: var(--color-paper);
+  box-shadow: 0 calc(3.2 * var(--k)) calc(8 * var(--k)) #1a120840;
+}
+
+.band {
+  height: calc(64 * var(--k));
+  padding: calc(26 * var(--k)) calc(20 * var(--k)) 0;
+  background: var(--color-green);
+  color: var(--color-paper);
+  font-family: var(--font-courier), monospace;
+  font-size: calc(25 * var(--k));
+  font-weight: 700;
+  line-height: 1.13;
+}
+
+.slot {
+  position: absolute;
+  top: calc(9 * var(--k));
+  left: 50%;
+  width: calc(59.2 * var(--k));
+  height: calc(11.2 * var(--k));
+  border-radius: calc(5.6 * var(--k));
+  background: var(--color-page);
+  translate: -50%;
+}
+
+.photo {
+  position: absolute;
+  left: calc(20 * var(--k));
+  top: calc(86 * var(--k));
+  display: grid;
+  place-items: center;
+  width: calc(96.77 * var(--k));
+  height: calc(122.11 * var(--k));
+  padding-inline: calc(8 * var(--k));
+  border: calc(1.15 * var(--k)) solid var(--color-ink);
+  background: #efebe4;
+  font-size: calc(15 * var(--k));
+  line-height: 1.15;
+  text-align: center;
+}
+
+.details {
+  position: absolute;
+  left: calc(133 * var(--k));
+  top: calc(82 * var(--k));
+  display: grid;
+  gap: calc(9.6 * var(--k));
+  width: calc(195 * var(--k));
+  font-size: calc(21 * var(--k));
+  line-height: 1.22;
+}
+
+.details dt {
+  color: var(--color-green);
+  font-family: var(--font-courier), monospace;
+  font-size: calc(13.5 * var(--k));
+  font-weight: 400;
+  line-height: 1.13;
+}
+
+.details > :first-child dd {
+  color: var(--color-red);
+  font-size: calc(24 * var(--k));
+  line-height: 1.12;
+}
+
+.learning {
+  width: calc(330 * var(--k));
+  padding: calc(25.5 * var(--k));
+  background: var(--color-sticky);
+  font-size: calc(28.9 * var(--k));
+  line-height: 1.18;
+}
+
+@media (min-width: 640px) {
+  .card {
+    width: calc(560 * var(--k));
+    height: calc(338 * var(--k));
+  }
+
+  .band {
+    height: calc(73.6 * var(--k));
+    padding: calc(27.2 * var(--k)) calc(22.4 * var(--k)) 0;
+    font-size: calc(30.4 * var(--k));
+  }
+
+  .photo {
+    left: calc(24.8 * var(--k));
+    top: calc(100.8 * var(--k));
+    width: calc(134.4 * var(--k));
+    height: calc(169.6 * var(--k));
+    padding-inline: calc(12 * var(--k));
+    border-width: calc(1.6 * var(--k));
+    font-size: calc(19.2 * var(--k));
+  }
+
+  .details {
+    left: calc(182.4 * var(--k));
+    top: calc(96 * var(--k));
+    width: calc(352 * var(--k));
+  }
+
+  .learning {
+    width: calc(365.5 * var(--k));
+  }
+}
+
+/* Wide enough to fill the row beside the ID card. */
+@media (min-width: 1200px) {
+  .learning {
+    width: calc(590 * var(--k));
+    font-size: calc(26 * var(--k));
+  }
+}

@@ -1,0 +1,200 @@
+/* Numbers are frame pixels. The two variants only change the variables below. */
+.card {
+  --pad: 22;
+  --gap: 26;
+  --space: 32;
+  --heading: 25;
+  --artist: 143;
+  --artist-gap: 20;
+  --cover: 143;
+  --song-gap: 20;
+  --row-gap: 20;
+  --text-gap: 5.72;
+  --title: 18;
+  --by: 17;
+  --credit: 17;
+  --credit-gap: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--gap) * var(--u));
+  width: calc(350 * var(--u));
+  margin-inline: calc(20 * var(--u));
+  padding: calc(var(--pad) * var(--u));
+  background: var(--color-paper);
+  box-shadow: 0 calc(2.5 * var(--u)) calc(5 * var(--u)) #1a120838;
+}
+
+.compact {
+  --gap: 17.68;
+  --space: 21.76;
+  --text-gap: 4.12;
+}
+
+.heading {
+  font-size: calc(var(--heading) * var(--u));
+  line-height: 1.27;
+}
+
+.songsHeading {
+  margin-top: calc(var(--space) * var(--u));
+}
+
+.artists {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: calc(14 * var(--u)) calc(var(--artist-gap) * var(--u));
+}
+
+/* Everything on an artist is measured on a 270 px picture. */
+.artist {
+  --k: calc(var(--artist) / 270 * var(--u));
+  position: relative;
+  width: calc(270 * var(--k));
+  height: calc(342.87 * var(--k));
+}
+
+.picture {
+  position: absolute;
+  width: calc(270 * var(--k));
+  height: calc(270 * var(--k));
+}
+
+.rank {
+  position: absolute;
+  top: calc(-16.7 * var(--k));
+  left: calc(-15.7 * var(--k));
+  display: grid;
+  place-items: center;
+  width: calc(55.76 * var(--k));
+  height: calc(55.76 * var(--k));
+  background: var(--color-paper);
+  color: var(--color-red);
+  font-size: calc(38.15 * var(--k));
+  line-height: 1.25;
+  rotate: -4deg;
+  box-shadow: 0 calc(2.7 * var(--k)) calc(6.8 * var(--k)) #1a120847;
+  pointer-events: none;
+}
+
+.songs {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--cover) * var(--u)));
+  gap: calc(var(--row-gap) * var(--u)) calc(var(--song-gap) * var(--u));
+}
+
+.track {
+  display: block;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: calc(var(--text-gap) * var(--u));
+  border-radius: calc(5.6 * var(--u));
+}
+
+.title {
+  display: block;
+  font-size: calc(var(--title) * var(--u));
+  line-height: 1.22;
+  white-space: pre-wrap;
+}
+
+.ja {
+  font-size: 0.93em;
+  line-height: 1;
+}
+
+.by {
+  margin-top: calc(var(--text-gap) * var(--u));
+  color: var(--color-muted);
+  font-size: calc(var(--by) * var(--u));
+  line-height: 1.22;
+}
+
+.credit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--credit-gap) * var(--u));
+  color: var(--color-muted);
+  font-size: calc(var(--credit) * var(--u));
+  line-height: 1.22;
+}
+
+@media (hover: hover) {
+  .track:hover .title,
+  .by a:hover {
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+}
+
+@media (min-width: 640px) {
+  .card {
+    --pad: 27;
+    --heading: 26;
+    --artist: 140;
+    --artist-gap: 24;
+    --cover: 114;
+    --song-gap: 16;
+    --text-gap: 4.56;
+    --title: 17;
+    --credit-gap: 20;
+    width: calc(688 * var(--u));
+    margin-inline: calc(40 * var(--u));
+  }
+
+  .compact {
+    --cover: 116;
+    --song-gap: 13;
+    --text-gap: 3.35;
+    --title: 18;
+    --credit-gap: 13.6;
+  }
+
+  .artists {
+    grid-template-columns: repeat(4, auto);
+  }
+
+  .songs {
+    grid-template-columns: repeat(5, calc(var(--cover) * var(--u)));
+  }
+
+  .credit {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1200px) {
+  .full {
+    --pad: 40;
+    --heading: 36;
+    --artist: 270;
+    --artist-gap: 40;
+    --cover: 216;
+    --song-gap: 30;
+    --row-gap: 34;
+    --text-gap: 8.64;
+    --title: 21;
+    --by: 18.5;
+    --credit: 20.5;
+    width: calc(1280 * var(--u));
+    margin-inline: calc(80 * var(--u));
+  }
+
+  .compact {
+    --pad: 27.2;
+    --heading: 24.48;
+    --artist: 183.6;
+    --artist-gap: 27.2;
+    --cover: 141.44;
+    --song-gap: 27.2;
+    --text-gap: 4.08;
+    width: calc(870.4 * var(--u));
+    margin-inline: calc(72 * var(--u));
+  }
+}

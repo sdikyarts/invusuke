@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: { qualities: [75, 90] },
+  experimental: {
+    // First paint no longer waits for a stylesheet request.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
