@@ -222,7 +222,6 @@ export default function ThisWebsite() {
               Still on my list
             </h2>
             <ul className={css.fs} style={fs([23, 21.5, 19.5])}>
-              <li>Replace the photos I don&apos;t own.</li>
               <li>Make screenshots open bigger when you tap them.</li>
             </ul>
           </Piece>
