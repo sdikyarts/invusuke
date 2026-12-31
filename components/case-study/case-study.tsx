@@ -72,6 +72,7 @@ export function Picture({
     <span data-reveal className={cx(styles.at, styles.picture)} style={spots(at)}>
       <Image
         src={src}
+        unoptimized={src.endsWith(".svg")}
         alt={alt}
         fill
         loading={priority ? "eager" : undefined}
@@ -272,7 +273,7 @@ export function CaseStudy({
           <div className={styles.at} style={spots(papers.box)}>
             {sheets.map(([paper, className]) => (
               <span key={paper.src} className={cx(css.layer, className)} style={{ inset: paper.inset }}>
-                <Image src={paper.src} alt="" fill loading="eager" fetchPriority="high" />
+                <Image src={paper.src} alt="" fill unoptimized loading="eager" fetchPriority="high" />
               </span>
             ))}
           </div>

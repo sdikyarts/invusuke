@@ -210,7 +210,7 @@ export function Pic({
         sizes={`${Math.ceil(w * 1.5)}px`}
         loading={priority ? "eager" : undefined}
         fetchPriority={priority ? "high" : undefined}
-        quality={90}
+        unoptimized={src.endsWith(".svg")}
         className="object-cover"
         style={{ borderRadius: "inherit" }}
       />
@@ -223,7 +223,7 @@ export function TornCard({ art }: { art: Artwork }) {
   return (
     <>
       <span className={css.layer} style={{ inset: art.inset }}>
-        <Image src={art.paper} alt="" fill />
+        <Image src={art.paper} alt="" fill unoptimized />
       </span>
       {art.layers.map((l, i) => {
         const style: CSSProperties = {
